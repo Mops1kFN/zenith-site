@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENITH | NEON PROTOCOL</title>
+    <style>
+        :root {
+            --neon-main: #bd00ff; /* Фиолетовый неон */
+            --neon-accent: #00f0ff; /* Бирюзовый неон */
+            --neon-pink: #ff007f; /* Розовый неон */
+            --bg: #020205;
+            --card-glass: rgba(18, 10, 30, 0.65);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #140727 0%, #020205 100%);
+        }
+
+        /* Задний план с неоновыми туманностями */
+        .bg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            background: var(--neon-main);
+            filter: blur(120px);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 25s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(150px, 80px) scale(1.2); }
+        }
+
+        /* Футуристическая консоль */
+        .main-frame {
+            background: var(--card-glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(189, 0, 255, 0.25);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 
+                        0 0 40px rgba(189, 0, 255, 0.1);
+            width: 550px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Свечение контура со всех сторон */
+        .main-frame::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, var(--neon-main), var(--neon-accent));
+            z-index: -1;
+            border-radius: 25px;
+            opacity: 0.4;
+        }
+
+        h1 {
+            background: linear-gradient(45deg, #ffffff, #d976ff);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.2rem;
+            letter-spacing: 14px;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            filter: drop-shadow(0 0 20px rgba(189, 0, 255, 0.5));
+        }
+
+        .version {
+            font-size: 0.65rem;
+            color: #765a9e;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Сетка модулей */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.01);
+            padding: 26px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .module-card:hover {
+            background: rgba(189, 0, 255, 0.08);
+            border-color: var(--neon-accent);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 240, 255, 0.15);
+        }
+
+        .module-card h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .module-card:hover h3 {
+            color: var(--neon-accent);
+        }
+
+        .module-card small {
+            color: #8c76ac;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* Окна инструментов */
+        .tool-window {
+            display: none;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.97) translateY(5px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: #bfa3e0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .input-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(189, 0, 255, 0.2);
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: var(--neon-accent);
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .res-display {
+            background: rgba(189, 0, 255, 0.04);
+            border-left: 3px solid var(--neon-main);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-right: 1px solid rgba(189, 0, 255, 0.1);
+            border-top: 1px solid rgba(189, 0, 255, 0.1);
+            border-bottom: 1px solid rgba(189, 0, 255, 0.1);
+        }
+
+        .res-display p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 14px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 24px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.6rem;
+            color: #564370;
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow">
+        <div class="blob" style="width: 450px; height: 450px; top: 5%; left: 15%;"></div>
+        <div class="blob" style="width: 350px; height: 350px; bottom: 10%; right: 15%; background: var(--neon-accent); opacity: 0.06;"></div>
+    </div>
+
+    <div class="main-frame" id="hub">
+        <h1>ZENITH</h1>
+        <div class="version">NEON ENGINE V6.0 // MOPS2012</div>
+
+        <div id="main-menu" class="menu-grid">
+            <div class="module-card" onclick="openTool('rbx-pane')">
+                <h3>ROBLOX</h3>
+                <small>DevEx & Tax Helper</small>
+            </div>
+            <div class="module-card" onclick="openTool('mc-pane')">
+                <h3>MINECRAFT</h3>
+                <small>Netherite & Upgrade Calc</small>
+            </div>
+            <div class="module-card" onclick="openTool('sys-pane')">
+                <h3>SYSTEM</h3>
+                <small>Security & Dev Utility</small>
+            </div>
+            <div class="module-card" onclick="location.reload()">
+                <h3 style="color: var(--neon-pink);">REBOOT</h3>
+                <small>Flush UI States</small>
+            </div>
+        </div>
+
+        <div id="rbx-pane" class="tool-window">
+            <label>Сумма доната (Покупка геймпаса):</label>
+            <input type="number" class="input-box" id="rbx-val" oninput="runRobloxCalc()" placeholder="1000">
+            
+            <div class="res-display">
+                <p>Прибудет на баланс (-30% налог): <span id="res-clean" style="color:var(--neon-accent)">0</span> R$</p>
+                <p>Вывод в RUB: <span id="res-rub" style="color:var(--neon-accent)">0</span> ₽</p>
+                <p>Вывод в USD: <span id="res-usd" style="color:var(--neon-accent)">0</span> $</p>
+            </div>
+            <button class="back-btn" onclick="closeTool()">← НАЗАД В МЕНЮ</button>
+        </div>
+
+        <div id="mc-pane" class="tool-window">
+            <label>Сколько вещей апгрейднуть в незерит:</label>
+            <input type="number" class="input-box" id="mc-items" oninput="runMinecraftCalc()" placeholder="4">
+            
+            <div class="res-display">
+                <p>Нужно незеритовых слитков: <span id="res-ingots" style="color:var(--neon-accent)">0</span> шт.</p>
+                <p>Древних обломков (Ancient Debris): <span id="res-debris" style="color:var(--neon-accent)">0</span> шт.</p>
+                <p>Золотых слитков нужно: <span id="res-gold" style="color:var(--neon-accent)">0</span> шт.</p>
+            </div>
+            <button class="back-btn" onclick="closeTool()">← НАЗАД В МЕНЮ</button>
+        </div>
+
+        <div id="sys-pane" class="tool-window">
+            <p style="font-size: 0.85rem; color: #bfa3e0; margin-bottom: 5px;">ГЕНЕРАТОР КЛЮЧЕЙ СЕССИИ:</p>
+            <div class="res-display" style="font-family: monospace; letter-spacing: 2px; text-align: center; font-size: 1.1rem;">
+                <span id="pass-gen" style="color:var(--neon-accent)">ZNT-XXXX-2026</span>
+            </div>
+            <button class="input-box" style="cursor:pointer; background: rgba(189, 0, 255, 0.15); border-color: var(--neon-main); margin-top: 15px;" onclick="generateSessionKey()">СОЗДАТЬ КЛЮЧ</button>
+            <button class="back-btn" onclick="closeTool()">← НАЗАД В МЕНЮ</button>
+        </div>
+
+        <div class="footer">STABLE PROTOCOL // MOPS2012 UTILITY</div>
+    </div>
+
+    <script>
+        function openTool(id) {
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+            document.getElementById('hub').style.boxShadow = '0 30px 70px rgba(0, 240, 255, 0.15)';
+        }
+
+        function closeTool() {
+            const panes = document.getElementsByClassName('tool-window');
+            for(let p of panes) p.style.display = 'none';
+            document.getElementById('main-menu').style.display = 'grid';
+            document.getElementById('hub').style.boxShadow = '0 30px 60px rgba(0, 0, 0, 0.8)';
+        }
+
+        function runRobloxCalc() {
+            let rawRobux = document.getElementById('rbx-val').value || 0;
+            // Вычитаем комиссию Roblox 30%
+            let cleanRobux = Math.floor(rawRobux * 0.7);
+            
+            document.getElementById('res-clean').innerText = cleanRobux.toLocaleString();
+            // Примерный актуальный курс для разработчиков
+            document.getElementById('res-rub').innerText = Math.floor(cleanRobux * 0.95).toLocaleString();
+            document.getElementById('res-usd').innerText = (cleanRobux * 0.0115).toFixed(2);
+        }
+
+        function runMinecraftCalc() {
+            let items = document.getElementById('mc-items').value || 0;
+            
+            // 1 незеритовый слиток = 4 древних обломка + 4 золотых слитка
+            let ingotsNeeded = items;
+            let debrisNeeded = items * 4;
+            let goldNeeded = items * 4;
+
+            document.getElementById('res-ingots').innerText = ingotsNeeded;
+            document.getElementById('res-debris').innerText = debrisNeeded;
+            document.getElementById('res-gold').innerText = goldNeeded;
+        }
+
+        function generateSessionKey() {
+            const pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let code = "ZNT-";
+            for(let i=0; i<4; i++) code += pool.charAt(Math.floor(Math.random() * pool.length));
+            code += "-2026";
+            document.getElementById('pass-gen').innerText = code;
+        }
+    </script>
+</body>
+</html>
